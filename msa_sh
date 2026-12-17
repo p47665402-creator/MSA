@@ -1,0 +1,6 @@
+#!/data/data/com.termux/files/usr/bin/sh
+# Raccourci Termux/Linux : copie ce fichier dans un dossier du PATH sous le nom "msa".
+# Exemple : cp msa_sh $PREFIX/bin/msa && chmod +x $PREFIX/bin/msa
+MSA_HOME="$(cd "$(dirname "$0")" && pwd)"
+export PYTHONPATH="$MSA_HOME${PYTHONPATH:+:$PYTHONPATH}"
+exec python3 -m msa "$@"
